@@ -1,0 +1,271 @@
+/* The field guide's look: the brand's web palette and its two typefaces, and nothing else.
+   Deep Blue for the header, buttons, links and marks; Navy for text; Ghost for the page and
+   White for cards; Mist for tints; Slate for secondary text; Gray for the borders of fields only.
+   6 px corners, pill chips, round portraits, no shadows. Nothing moves: the only change over
+   time is a color fading in, and not even that for someone who asked for less motion. */
+
+@font-face { font-family: "Inter"; font-weight: 400 600; font-display: swap; src: url("../fonts/inter-latin-variable.woff2") format("woff2"); }
+@font-face { font-family: "Gelasio"; font-weight: 400 500; font-display: swap; src: url("../fonts/gelasio-latin-variable.woff2") format("woff2"); }
+
+:root {
+  --deep: #1765B1;
+  --navy: #0F214A;
+  --ghost: #F8F8FF;
+  --white: #FFFFFF;
+  --mist: #EBF3FF;
+  --slate: #6B6B73;
+  --field: #8D8D94;
+  --hair: #E6E6EB;
+  --danger: #A23E3B;
+  --success: #2F6945;
+  --serif: Gelasio, Georgia, "Times New Roman", serif;
+  --sans: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ghost); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--ghost); color: var(--navy); font: 400 16px/28px var(--sans); }
+h1, h2, p, ul { margin: 0; }
+h1 { font: 500 40px/55px var(--serif); overflow-wrap: anywhere; }
+h2 { margin: 0 0 16px; font: 500 24px/32px var(--serif); }
+a { color: var(--deep); text-decoration: none; }
+button, input, select { color: inherit; font: inherit; }
+button { cursor: pointer; }
+
+/* Every control shows where the cursor is. What takes the cursor without being a control shows
+   nothing: a heading as its page opens, so a screen reader says where it is, and a note or a part
+   of the page whose button has just gone. */
+:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.marks { position: absolute; }
+.plain { padding: 40px; }
+
+/* ---------------------------------------------------------------- The header */
+
+.hdr { display: flex; align-items: center; gap: 0 48px; min-height: 70px; padding: 0 40px; background: var(--deep); color: var(--white); }
+.hdr a, .hdr .link { color: var(--white); }
+/* On Deep Blue the ring is White, or it couldn't be seen. */
+.hdr :focus-visible { outline-color: var(--white); }
+.brand { font: 500 24px/44px var(--serif); white-space: nowrap; }
+.nav { display: flex; gap: 36px; }
+.nav a { font: 600 14px/44px var(--sans); }
+.nav a.cur { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+/* While the next page is being read. It comes in after a moment, so a page that opens at once
+   shows nothing of it; a browser that can't do that shows it straight away. */
+.busy { color: var(--white); font: 400 14px/24px var(--sans); white-space: nowrap; transition: color 250ms 150ms; }
+.busy:empty { display: none; }
+@starting-style {
+  .busy { color: var(--deep); }
+}
+.acct { display: flex; align-items: center; gap: 16px; min-width: 0; margin-left: auto; font: 400 14px/24px var(--sans); }
+.acct .email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- Buttons and links */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 22px;
+  border: 1px solid var(--deep); border-radius: 6px; background-color: var(--deep); color: var(--white);
+  font: 600 14px/20px var(--sans); white-space: nowrap;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+.btn:hover { border-color: var(--navy); background-color: var(--navy); }
+.btn.out { height: 44px; padding: 0 18px; background-color: transparent; color: var(--deep); }
+.btn.out:hover { border-color: var(--deep); background-color: var(--mist); }
+.btn.danger { border-color: var(--danger); background-color: var(--danger); }
+.btn.danger:hover { border-color: var(--navy); background-color: var(--navy); }
+
+.link {
+  min-height: 44px; padding: 0; border: 0; background: none; color: var(--deep);
+  font: 600 14px/24px var(--sans); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+}
+.link.danger { color: var(--danger); }
+.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* ---------------------------------------------------------------- A page */
+
+.page { max-width: 1120px; margin: 0 auto; padding: 40px 40px 56px; }
+.page.narrow { max-width: 1000px; }
+.page[aria-busy] { min-height: 50vh; }
+.page.narrow > h1 { margin: 0 0 24px; }
+.page.narrow > .card { max-width: 640px; }
+.page.narrow > .card + .card { margin-top: 24px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sub { margin: 0 0 24px; color: var(--slate); font: 400 14px/24px var(--sans); }
+.note, .dim { color: var(--slate); font: 400 14px/22px var(--sans); }
+.note.ok { color: var(--success); }
+.note.bad { color: var(--danger); }
+p.note.bad { margin: 0 0 16px; }
+.top + p.note.bad { margin: 8px 0; }
+.chip { display: inline-block; padding: 1px 12px; border-radius: 22px; background: var(--mist); color: var(--deep); font: 500 13px/24px var(--sans); white-space: nowrap; }
+
+.pic { display: inline-grid; flex: none; place-items: center; overflow: hidden; border-radius: 50%; }
+.pic.small { width: 40px; height: 40px; font-size: 14px; }
+.pic.large { width: 96px; height: 96px; font-size: 35px; }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pic.initials { background: var(--mist); color: var(--deep); font-weight: 600; }
+
+.lv { display: inline-flex; align-items: center; gap: 8px; }
+.mark { flex: none; width: 22px; height: 22px; color: var(--deep); fill: currentColor; }
+
+/* ---------------------------------------------------------------- The roster */
+
+.roster { width: 100%; border: 1px solid var(--hair); border-radius: 6px; border-collapse: separate; border-spacing: 0; background: var(--white); }
+.roster th { padding: 14px 16px 12px; border-bottom: 1px solid var(--hair); color: var(--slate); font: 600 14px/20px var(--sans); letter-spacing: 0.5px; text-align: left; text-transform: uppercase; white-space: nowrap; }
+/* The name's cell is its row's header, and looks like any other cell. (:where, so the rules for
+   a small window further down still reach it.) */
+.roster td, .roster :where(tbody) th { padding: 11px 16px; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+.roster :where(tbody) th { color: inherit; font: inherit; letter-spacing: normal; text-transform: none; white-space: normal; }
+.roster tbody tr:last-child > * { border-bottom: 0; }
+.person { display: flex; align-items: center; gap: 14px; }
+.name { display: inline-block; padding: 8px 0; color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* The level stands in its own column. Under the name is for a screen too narrow for that. */
+.lv.under { display: none; }
+.roster .short { color: var(--slate); }
+/* A level stays on one line. When a window is tight, a long name or a status's second line wraps. */
+.roster .lv { white-space: nowrap; }
+.roster .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.roster .st { line-height: 24px; }
+.roster .act { text-align: right; }
+
+/* ---------------------------------------------------------------- A mentor, and cards */
+
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -10px 0 8px; font: 600 14px/24px var(--sans); }
+.back::before { content: "\2039"; font: 400 22px/24px var(--sans); }
+.idrow { display: flex; align-items: center; gap: 24px; margin: 0 0 32px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; }
+.stack { display: grid; gap: 24px; }
+.card { padding: 28px 28px 12px; border: 1px solid var(--hair); border-radius: 6px; background: var(--white); }
+.stack .card { padding-bottom: 28px; }
+.card > p { margin: 0 0 16px; }
+.stack .card > p.note { margin-bottom: 0; }
+.card form { margin: 0 0 16px; }
+/* What a part says after something was done in it: nothing, until there is something to say. */
+.card > span.note { display: block; }
+.card > span.note:not(:empty) { margin-top: 12px; }
+
+.field { display: grid; gap: 4px; margin: 0 0 20px; }
+.field label, .field .label { font: 400 14px/24px var(--sans); }
+/* The line under a field that saves by itself is always there, so "Saved" arriving never moves
+   the field someone has gone on to. */
+.field > span.note:last-child { min-height: 22px; }
+.field:has(> span.note:last-child) { margin-bottom: 8px; }
+.field .link { justify-self: start; }
+.fixed { font: 400 16px/48px var(--sans); overflow-wrap: anywhere; }
+
+input, select {
+  width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--field); border-radius: 6px;
+  background-color: var(--white); color: var(--navy); font: 400 16px/24px var(--sans);
+  transition: border-color 150ms;
+}
+input:hover, select:hover { border-color: var(--navy); }
+input:focus-visible, select:focus-visible { border-color: var(--deep); outline-offset: 0; }
+/* The menu's arrow, drawn here so the field looks the same in every browser. */
+select {
+  padding-right: 40px; appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--slate) 50%), linear-gradient(135deg, var(--slate) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px;
+  background-repeat: no-repeat;
+  background-size: 6px 6px;
+}
+
+.phone { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.phone + .phone { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hair); }
+.code { display: grid; justify-items: start; gap: 12px; margin: 0 0 12px; padding: 20px 24px 24px; border-radius: 6px; background: var(--mist); }
+.digits { font: 500 50px/60px var(--serif); font-variant-numeric: lining-nums; letter-spacing: 1px; white-space: nowrap; user-select: all; -webkit-user-select: all; }
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 20px; }
+
+/* ---------------------------------------------------------------- Admins */
+
+.admins { padding: 0; list-style: none; }
+.admin { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--hair); }
+.admin:first-child { padding-top: 0; border-top: 0; }
+.admin .email { margin-right: 10px; font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- Signing in */
+
+.signin { display: grid; justify-items: center; padding: 72px 16px 56px; }
+.signin .card { width: 100%; max-width: 440px; padding: 36px 36px 28px; }
+.signin h1 { margin: 0 0 20px; font: 500 32px/44px var(--serif); }
+.signin .card > p { margin: 0 0 20px; }
+.signin .btn { width: 100%; }
+.signin .card > .link { display: block; margin: 0 auto; }
+.signin .buttons { justify-content: center; }
+.signin .who { font-weight: 600; overflow-wrap: anywhere; }
+.signin .who + p { margin-top: -12px; }
+.qr { display: block; width: 200px; height: 200px; margin: 0 0 20px; border: 1px solid var(--hair); border-radius: 6px; background: var(--white); }
+.signin .card > p.key { margin-top: -16px; color: var(--navy); font: 500 15px/24px var(--sans); letter-spacing: 0.3px; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+
+/* ---------------------------------------------------------------- A question */
+
+.question { width: calc(100% - 32px); max-width: 440px; padding: 28px; border: 1px solid var(--hair); border-radius: 6px; background: var(--white); color: var(--navy); }
+.question::backdrop { background: #0F214A66; }
+.question h2 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.question p { margin: 0; color: var(--slate); }
+.question .buttons { justify-content: flex-end; margin-top: 24px; }
+
+/* ---------------------------------------------------------------- A small window */
+
+/* A little less air at the sides, so each row of the roster stays on one line at 1024 wide. */
+@media (max-width: 1099px) {
+  .hdr { padding: 0 24px; }
+  .page { padding-right: 24px; padding-left: 24px; }
+  .roster th, .roster td { padding-right: 12px; padding-left: 12px; }
+}
+
+/* Narrower than that, six columns no longer fit: the short name and the phone number are left to
+   the mentor's own page. */
+@media (max-width: 1023px) {
+  .roster .short, .roster .num { display: none; }
+}
+
+/* ---------------------------------------------------------------- A narrow screen */
+
+@media (max-width: 719px) {
+  .hdr { flex-wrap: wrap; gap: 0 16px; min-height: 55px; padding: 0 16px; }
+  .brand { font-size: 20px; }
+  .acct .email { display: none; }
+  /* Mentors and Admins become two tabs under the header. */
+  .nav { flex: 0 0 calc(100% + 32px); order: 3; gap: 0; margin: 0 -16px; border-bottom: 1px solid var(--hair); background: var(--white); }
+  .hdr .nav a { flex: 1; border-left: 1px solid var(--hair); color: var(--deep); font-size: 13px; text-align: center; }
+  .hdr .nav a:first-child { border-left: 0; }
+  .hdr .nav a.cur { background: var(--mist); color: var(--navy); text-decoration: none; }
+  .hdr .nav :focus-visible { outline-color: var(--deep); outline-offset: -2px; }
+
+  .page { padding: 20px 16px 28px; }
+  h1 { font: 500 25px/35px var(--serif); }
+  .top { margin-bottom: 8px; }
+  .sub { margin-bottom: 16px; }
+  .btn { height: 44px; padding: 0 16px; }
+
+  /* The roster keeps its table, with the name, the level under it, and the phones. The rest is
+     on the mentor's page. */
+  .roster .short, .roster .level, .roster .num, .roster .act, .roster .st .dim { display: none; }
+  .roster th, .roster td { padding-right: 14px; padding-left: 14px; }
+  .roster .st { color: var(--slate); font: 400 14px/22px var(--sans); text-align: right; white-space: nowrap; }
+  .roster th:nth-child(5) { text-align: right; }
+  .person { gap: 12px; }
+  .lv.under { display: flex; gap: 6px; color: var(--slate); font: 400 14px/22px var(--sans); }
+  .lv.under .mark { width: 18px; height: 18px; }
+  /* The name's link reaches over the level under it, so the two lines are one thing to press. */
+  .name { display: block; position: relative; margin-bottom: -22px; padding: 0 0 22px; font-size: 15px; line-height: 22px; }
+
+  .back { margin-top: -6px; }
+  .idrow { gap: 16px; margin-bottom: 24px; }
+  .pic.large { width: 72px; height: 72px; font-size: 26px; }
+  .cols { grid-template-columns: 1fr; gap: 16px; }
+  .stack { gap: 16px; }
+  .card { padding: 20px 20px 8px; }
+  .stack .card { padding-bottom: 20px; }
+  .code { padding: 16px 16px 20px; }
+  .digits { font-size: 34px; line-height: 44px; }
+  .signin { padding: 24px 16px 40px; }
+  .signin .card { padding: 24px 20px 20px; }
+  .signin h1 { font: 500 25px/35px var(--serif); }
+  .question { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0s !important; }
+}
